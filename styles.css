@@ -1,0 +1,85 @@
+/* Reseteo general de estilos en toda la página */
+* {
+    margin: 0; /* Quita márgenes por defecto */
+    padding: 0; /* Quita relleno por defecto */
+    box-sizing: border-box; /* Evita que los elementos crezcan con padding/border */
+    font-family: "Poppins", sans-serif; /* Fuente general del sitio */
+}
+
+/* Estilo del cuerpo de la página */
+body {
+    background: linear-gradient(135deg, #dfe9f3, #ffffff); /* Fondo con degradado */
+    padding: 30px; /* Espaciado interno */
+    text-align: center; /* Centra el texto */
+}
+
+/* Título principal */
+h1 {
+    color: #111; /* Color del texto */
+    font-size: 28px; /* Tamaño de letra */
+}
+
+/* Subtítulo debajo del título principal */
+.subtext {
+    color: #555; /* Color gris para suavidad */
+    margin-bottom: 25px; /* Espacio inferior */
+    font-size: 16px; /* Tamaño de letra */
+}
+
+/* Contenedor principal con CSS Grid */
+.container {
+    display: grid; /* Activa el modelo grid */
+    grid-template-columns: repeat(3, 1fr); /* Tres columnas del mismo tamaño */
+    gap: 12px; /* Espacio entre imágenes */
+    width: 95%; /* Ancho relativo al viewport */
+    max-width: 1100px; /* Ancho máximo para pantallas grandes */
+    margin: 0 auto; /* Centra el contenedor horizontalmente */
+    padding: 20px; /* Espaciado interno */
+}
+
+/* Definición de alturas diferentes según maqueta */
+.item1 { grid-row: span 2; } /* Imagen grande - Columna 1 */
+.item4 { grid-row: span 1; } /* Imagen mediana */
+
+.item2 { grid-row: span 1; } /* Imagen pequeña */
+.item5 { grid-row: span 2; } /* Imagen grande - Columna 2 */
+
+.item3 { grid-row: span 2; } /* Imagen grande - Columna 3 */
+.item6 { grid-row: span 1; } /* Imagen mediana */
+
+/* Diseño visual de cada tarjeta de imagen */
+.item {
+    overflow: hidden; /* Oculta lo que sobresale */
+    border-radius: 14px; /* Bordes redondeados */
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .20); /* Sombra suave */
+    transition: .4s ease; /* Transición para efectos */
+}
+
+/* Ajustes de la imagen dentro del contenedor */
+.item img {
+    width: 100%; /* Se ajusta al ancho del contenedor */
+    height: 100%; /* Se ajusta a la altura definida */
+    object-fit: cover; /* Recorta para no deformarse */
+    transition: .4s ease-in-out; /* Animación al hacer hover */
+}
+
+/* Zoom suave al pasar el mouse */
+.item:hover img {
+    transform: scale(1.08); /* Aumenta tamaño ligeramente */
+}
+
+/*Responsive para tablets */
+@media (max-width: 780px) {
+    .container {
+        grid-template-columns: 1fr 1fr; /* Pasa a 2 columnas */
+    }
+    .item1, .item3, .item5 { grid-row: span 1; } /* Ajuste de alturas */
+}
+
+/* Responsive para celulares */
+@media (max-width: 480px) {
+    .container {
+        grid-template-columns: 1fr; /* Pasa a una sola columna */
+        grid-auto-rows: 250px; /* Altura de filas más pequeña para móviles */
+    }
+}
